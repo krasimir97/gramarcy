@@ -1,0 +1,122 @@
+/***** Buttons and links *****/
+.btn, 
+button, 
+input[type="submit"]{
+	width:100%;
+	color:$light;
+	display: block;
+	font-size: 17px;
+	font-weight: 300;
+	cursor: pointer;
+	line-height: 1em;
+	padding: 15px 0;
+	text-align: center;
+	margin-bottom:16px;
+	border:1px solid $secondary;
+	// Implement gradient background
+	background-image: linear-gradient(to right, #FF512F 0%, #F09819 51%, #FF512F 100%);
+	background-size: 200% auto;
+	background-color: $secondary; // fallback
+	transition: color .3s, border .3s, background .3s, background-position 0.5s ease-in-out;
+	border-radius: 10px;
+	@include breakpoint(medium) {
+		font-size: 25px;
+	}
+	&:hover {
+		color: #fff;
+		border-color: $light;
+		background-position: right center;
+		text-decoration: none;
+	}
+
+	&.btn_light{
+		color:$secondary;
+		border-color: $light;
+		background-color:$light;
+		background-image: none;
+		box-shadow: none;
+		&:hover {
+			color:$light;
+			border-color: $secondary;
+			background-color:$secondary;
+			background-image: linear-gradient(to right, #FF512F 0%, #F09819 51%, #FF512F 100%);
+			background-size: 200% auto;
+			background-position: right center;
+			color: #fff;
+		}
+	}
+	@include breakpoint(tiny) {
+		width:auto;
+		display: inline-block;		
+		&.wide{
+			width:100%;
+			display: block;
+		}
+	}	
+}
+a.arrow {
+	position: relative;
+	background: transparent;
+	border: unset;
+	display: inline-block;
+	padding-right: 24px;
+	&::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 100%;
+		height: 1px;
+		background: #ffffff7d;
+		transition: background 0.3s ease-in-out;
+	}
+	@include breakpoint(medium) {
+		&::after {
+			content: '';
+			width: 10px;
+			height: 10px;
+			border-top: 1px solid #ffffff7d;
+			border-right: 1px solid #ffffff7d;
+			transform: rotate(45deg) translate(-50%, 50%);
+			@include position(absolute, 50% -26px null null);
+			transition: right .3s ease-in-out, border-color .3s ease-in-out;
+		}
+	}
+	&:hover {
+		transition:
+		border-color 0.3s ease-in-out,
+		transform 0.3s ease-in-out,
+		right .3s ease-in-out,
+		top 0.3s ease-in-out;
+		&::after {
+			transition: right .3s ease-in-out;
+			border-top: 1px solid $light;
+			border-right: 1px solid $light;
+			transform: rotate(45deg) translate(-50%, 50%);
+			right: -30px;
+		}
+		&::before{
+			background: $light;
+			transition: background 0.3s ease-in-out;
+		}
+	}
+}
+a.arrow.dark {
+	color: $main;
+	&::before {
+		background: #55616B7d; // subtle dark underline
+	}
+	&::after {
+		border-top: 1px solid #55616B7d;
+		border-right: 1px solid #55616B7d;
+	}
+	&:hover {
+		&::after {
+			border-top: 1px solid $main;
+			border-right: 1px solid $main;
+		}
+		&::before {
+			background: $main;
+		}
+	}
+}

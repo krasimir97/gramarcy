@@ -1,0 +1,73 @@
+/***** Headlines *****/
+h1, h2, h3, h4, h5, h6{
+	display: block;
+	text-rendering: optimizeLegibility;
+}
+h1{
+	font-size: 40px;
+	small{
+		color: #55616B;
+		font-weight: 300;
+		font-size: .45em;
+		display: block;
+		margin-top: 20px;
+	}
+	@include breakpoint(small) {
+		font-size: 40px;
+	}
+	@include breakpoint(medium) {
+		font-size: 50px;
+	}
+	@include breakpoint(giant) {
+		font-size: 64px;
+	}
+}
+h2{
+	font-size: 40px;
+	@include breakpoint(giant) {
+		font-size: 70px;
+	}
+	small{
+		font-weight: 300;
+		font-size: 0.5em;
+		color: #BEC4D0;
+		display: block;
+		margin-bottom: 20px;
+	}
+}
+h3{
+	font-size: 24px;
+}
+h4{
+	font-size: 20px;
+}
+h5{
+	font-size: 18px;
+}
+h6{
+	font-size: 16px;
+}
+
+
+strong{
+	font-weight: 700;
+}
+em{
+	font-style: italic;
+}
+
+// Paragraphs
+p {
+	line-height: 1.3em;
+	margin-bottom:1em;
+}
+
+// Links
+a {
+	color: $secondary;
+	text-decoration: none;
+	transition: color .3s, background .3s ease-in-out;
+	&:hover {
+		color:$main;
+	}
+}

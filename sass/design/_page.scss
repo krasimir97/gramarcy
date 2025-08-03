@@ -1,0 +1,161 @@
+/***** Main content *****/
+main{
+	.opening{
+		display: flex;
+		height: 100vh;
+		align-items: center;
+		@include breakpoint(medium) {
+			height: 100vh;
+		}
+		.hero_logo{
+			display: flex;
+			justify-content: center;
+			figure{
+				width: 100%;
+				height: auto;
+				max-width: 240px;
+				@include breakpoint(medium) {
+					max-width: 340px;
+				}
+			}
+		}
+		.btn{
+			font-size: 18px;
+			padding: 15px;
+			margin-bottom:40px;
+			@include breakpoint(medium) {
+				margin-bottom: 0;
+			}
+		}
+	}
+	.hero_text{
+		margin-bottom: 40px;
+	}
+	.box{
+		color: $light;
+		padding: 20px;
+		border-radius: 20px;
+		background: $main;
+		margin-bottom: 50px;
+		@include breakpoint(medium) {
+			margin-bottom: 80px;
+		}
+		@include breakpoint(giant) {
+			padding: 60px;
+			margin-bottom: 150px;
+		}
+		&.blog{
+			position: relative;
+			z-index: 0;
+			.cubes{
+				z-index: -1;
+				width: 50%;
+				opacity: 0.4;
+				transform: translate(0, -50%);
+				@include position(absolute, 50% 0 null null);
+				@include breakpoint(medium) {
+					opacity: 1;
+					width: 35%;
+					transform: translate(20%, -50%);
+				}
+			}
+		}
+		&:last-of-type{
+			margin-bottom: 40px;
+			@include breakpoint(medium) {
+				margin-bottom: 0;
+			}
+		}
+	}
+	.text_blog{
+		margin-bottom: 90px;
+		@include breakpoint(medium) {
+			max-width: 80%;
+		}
+		@include breakpoint(giant) {
+			max-width: 70%;
+		}
+	}
+	.contacts{
+		background: $light;
+		@include breakpoint(medium) {
+			background: unset;
+		}
+		h2{
+			color: $main;
+			margin-bottom: 90px;
+			small{
+				color: #55616B;
+				margin-top: 20px;
+			}
+		}
+	}
+	.btn_wrap{
+		display: flex;
+		width: fit-content;
+		flex-direction: column;
+		span{
+			font-weight: 300;
+			color: #55616B;
+			font-size:15px;
+			@include breakpoint(medium) {
+				font-size: 16px;
+			}
+		}
+	}
+}
+.scroll {
+	opacity: 0.2;
+	transform: translate(-50%, -100px);
+	@include position(absolute, null null 0 50%);
+	span {
+		display: block;
+		width: 15px;
+		height: 15px;
+		border-bottom: 2px solid $dark;
+		border-right: 2px solid $dark;
+		transform: rotate(45deg);
+		margin: -10px;
+		animation: animate 2s infinite;
+		@include breakpoint(giant) {
+			width: 20px;
+			height: 20px;
+		}
+		&:nth-child(2) {
+			animation-delay: -0.2s;
+		}
+		&:nth-child(3) {
+			animation-delay: -0.4s;
+		}
+	}
+}
+.contacts_image{
+	display: none;
+	@include breakpoint(medium) {
+		display: block;
+	}
+}
+
+@keyframes animate {
+  0% {
+    opacity: 0;
+    transform: rotate(45deg) translate(-20px, -20px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(45deg) translate(20px, 20px);
+  }
+}
+.white_add{
+	width: 100vw;
+	height: 200px;
+	display: none;
+	margin-top: -50px;
+	background: #F5F3F5;
+	@include breakpoint(medium) {
+		display: block;
+	}
+}

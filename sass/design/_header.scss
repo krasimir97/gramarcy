@@ -1,0 +1,32 @@
+// Header
+header {
+    z-index: 1;
+    width: 100%;
+    padding: 15px 0;
+    position: fixed;
+    transition: padding 0.3s ease-in-out;
+    @include breakpoint(medium) {
+        padding: 20px 0;
+    }
+    .header_logo {
+        display: block;
+        max-width: 120px;
+        @include breakpoint(medium) {
+            max-width: 250px;
+        }
+        img {
+            width: 100%;
+        }
+    }
+    &.active{
+        backdrop-filter: blur(1px);
+        background-color: #ffffff5a;
+    }
+    &.sticky{
+        padding: 10px 0;
+        transition: padding 0.3s ease-in-out;
+        &.active{
+            backdrop-filter: blur(10px);
+        }
+    }
+}

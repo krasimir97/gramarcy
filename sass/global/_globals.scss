@@ -1,0 +1,101 @@
+// Global styles
+//////////////////////////
+* {
+	margin: 0;
+	padding: 0;
+	&, &:before, &:after {
+		box-sizing: inherit;
+	}
+}
+
+// Selection
+::selection {
+	color:$light;
+	background-color: $dark;
+}
+::-moz-selection {
+	color:$light;
+	background-color: $dark;
+}
+
+html {
+	color: $main;
+	hyphens: manual;
+	background: $gray;
+	text-size-adjust: none;
+	box-sizing: border-box;
+	font-family: $main-font;
+	overflow-x: hidden;
+}
+body {
+	color: $main;
+	background: $gray;
+	font-size: $base-fz;
+	font-family: $main-font;
+	&.navi_open{
+		overflow:hidden;
+	}
+}
+
+// Global classes
+//////////////////////////////
+.clearfix {
+	zoom:1;
+	&:after {
+	    content: "";
+	    display: table;
+	    clear: both;
+    }
+}
+.crossed{
+	text-decoration: line-through;
+}
+.underline{
+	text-decoration: underline;
+}
+
+
+// Images
+figure{
+	display: inline-block;
+	img{
+		width:100%;
+		margin:0 auto;
+		display: block;
+	}
+}
+a{
+	img{
+		max-width:100%;
+	}
+}
+
+
+ #experience {
+	width: 100%;
+	height: calc(100vh + 105px);
+	min-height: 580px;
+	overflow: hidden;
+	position: absolute;
+	z-index: 0;
+ }
+ #lines {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 30;
+	pointer-events: none;
+	opacity: .95;
+ }
+.round{
+	border-radius: 20px;
+}
+.p60{
+	padding: 20px;
+	@include breakpoint(medium) {
+		padding: 40px;
+	}
+	@include breakpoint(giant) {
+		padding: 60px;
+	}
+}
